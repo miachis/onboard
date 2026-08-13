@@ -1,15 +1,16 @@
-function parseGithubUrl(githubUrl: string): { owner: string; repo: string } {
+import { parseGithubUrlType } from "@/types/parseGithubUrlType";
+
+function parseGithubUrl(githubUrl: string): parseGithubUrlType {
 	try {
 		const urlObj = new URL(githubUrl);
 
 		if (urlObj.hostname !== "github.com") {
-			throw new Error("insert a valid github link");
+			throw new Error("hostname error, insert a valid github link");
 		}
 
 		const pathnameArray = urlObj.pathname.split("/");
 
 		if (pathnameArray.length !== 3) {
-			console.log(pathnameArray);
 			throw new Error("insert a valid github link");
 		}
 

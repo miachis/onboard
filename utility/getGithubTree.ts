@@ -1,17 +1,17 @@
 import { Octokit } from "octokit";
 import parseGithubUrl from "@/utility/parseGithubUrl";
 import githubTreeResponse from "@/types/githubTreeResponse";
+import { parseGithubUrlType } from "@/types/parseGithubUrlType";
 
 async function getGitHubTree(
 	githubUrl: string,
 ): Promise<githubTreeResponse[] | undefined> {
 	// no need for the auth property in octokit if the github repo is public
 	// if github repo is private, authenticate with the github mobile app
+
 	try {
 		const octokit = new Octokit();
-
-		//prettier-ignore
-		const parsedURL: { owner: string; repo: string } = parseGithubUrl(githubUrl);
+		const parsedURL: parseGithubUrlType = parseGithubUrl(githubUrl);
 
 		// this gets the tree_sha {response.data.commit.commit.tree.sha}
 		// make sure the github branch is named "main"
@@ -27,11 +27,10 @@ async function getGitHubTree(
 			},
 		);
 
-		const treeSHA: string = treeShaResponse.data.commit.commit.tree.sha;
+		const treeSHA = treeShaResponse.data.commit.commit.tree.sha;
 
-		// this gets the repository file tree in an object format, the last random string is the tree_sha gotten earlier
 		const repoTreeReponse = await octokit.request(
-			`GET /repos/${parsedURL.owner}/${parsedURL.repo}/git/trees/${treeSHA}`,
+			`GET /repos/${parsedURL.owner}/${parsedURL.repo}/git/trees/${treeSHA}?recursive=1`,
 			{
 				owner: parsedURL.owner,
 				repo: parsedURL.repo,

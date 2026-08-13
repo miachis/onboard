@@ -11,16 +11,16 @@ export default function Home() {
 	);
 
 	async function getTree(githubUrl: string) {
-		const tree: githubTreeResponse[] | undefined =
-			await getGitHubTree(githubUrl);
+		// prettier-ignore
+		const tree: githubTreeResponse[] | undefined = await getGitHubTree(githubUrl);
 		if (!tree) {
-			return;
+			throw new Error("No tree");
 		}
 		setRepositoryTree(tree);
 	}
 
 	return (
-		<div className="flex justify-center items-center flex-col gap-3 h-full">
+		<div className="h-full flex flex-col justify-center">
 			<p>welcome onboard</p>
 			<div className="flex items-center gap-3">
 				<p>github url:</p>
@@ -42,11 +42,11 @@ export default function Home() {
 				</div>
 			</div>
 			{repositoryTree.length > 0 && (
-				<div>
+				<div className="overflow-y-auto">
 					<p>repository tree has arrived:</p>
-					{repositoryTree.map((item) => {
-						return (
-							<ol>
+					<ol>
+						{repositoryTree.map((item) => {
+							return (
 								<li key={item.url}>
 									<p>
 										{item.type === "tree" ? "📁" : "📄"}
@@ -55,9 +55,9 @@ export default function Home() {
 										</a>
 									</p>
 								</li>
-							</ol>
-						);
-					})}
+							);
+						})}
+					</ol>
 				</div>
 			)}
 		</div>
